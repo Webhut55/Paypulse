@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PayPulse — Renewal, Warranty Vault & Price-Hike Radar</title>
+<meta name="description" content="Track renewals, store bills & warranties, and detect price hikes or duplicate subscriptions with real-time Email and In-App alerts.">
+<meta name="theme-color" content="#2563eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --ink-soft: #475569;
+  --line: #e2e8f0;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-tint: #eff6ff;
+  --primary-border: #bfdbfe;
+  --red: #dc2626;
+  --amber: #d97706;
+  --emerald: #059669;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 16px -2px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.14);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .brand-font {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  letter-spacing: -0.025em;
+}
+button, input, select { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+[hidden] { display: none !important; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.15s ease;
+}
+.btn:hover:not(:disabled) { background: var(--surface); border-color: #cbd5e1; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+.btn-dark {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+.btn-dark:hover:not(:disabled) { background: #1e293b; }
+.btn-install {
+  background: #f0fdf4;
+  border-color: #86efac;
+  color: #15803d;
+}
+.btn-install:hover { background: #dcfce7; }
+.btn-sm { padding: 7px 12px; font-size: 0.82rem; border-radius: 8px; }
+.btn-lg { padding: 13px 24px; font-size: 0.96rem; border-radius: 12px; }
+.btn-full { width: 100%; }
+
+/* Container */
+.container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+/* Navbar */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  gap: 10px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.28rem;
+  cursor: pointer;
+}
+.logo-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--primary), #1e40af);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1.05rem;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.nav-links a:hover { color: var(--primary); }
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+@media (max-width: 820px) {
+  .nav-links { display: none; }
+}
+
+/* ================= LANDING VIEW ================= */
+.hero {
+  padding: 72px 0 64px;
+  text-align: center;
+  background: radial-gradient(circle at top center, #eff6ff 0%, #ffffff 65%);
+}
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary-tint);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 5.2vw, 3.8rem);
+  line-height: 1.08;
+  margin: 0 auto 18px;
+  max-width: 860px;
+  color: var(--ink);
+}
+.highlight-text { color: var(--primary); }
+.hero p {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  color: var(--ink-soft);
+  max-width: 640px;
+  margin: 0 auto 30px;
+}
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.hero-note { font-size: 0.83rem; color: var(--ink-soft); font-weight: 500; }
+
+/* Sections */
+.section { padding: 72px 0; border-top: 1px solid var(--line); }
+.section-head { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+.section-head h2 { font-size: clamp(1.75rem, 4vw, 2.45rem); margin: 0 0 12px; }
+.section-head p { color: var(--ink-soft); margin: 0; font-size: 1.02rem; }
+
+/* 3 Core Services Grid */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 22px;
+}
+.feat-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: var(--shadow-sm);
+}
+.feat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: var(--primary-tint);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+}
+.feat-card h3 { margin: 0 0 8px; font-size: 1.18rem; }
+.feat-card p { margin: 0; color: var(--ink-soft); font-size: 0.93rem; }
+
+/* 4-Column Pricing System (Free + 3 Paid Plans) */
+.pricing-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+@media (max-width: 1024px) {
+  .pricing-grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 580px) {
+  .pricing-grid-4 { grid-template-columns: 1fr; }
+}
+.price-card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px 20px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+.price-card.popular {
+  border: 2px solid var(--primary);
+  box-shadow: var(--shadow-lg);
+  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 28%);
+}
+.price-card.ultra {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+.price-card.ultra p, .price-card.ultra li { color: #cbd5e1; }
+.plan-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  width: fit-content;
+  margin-bottom: 12px;
+}
+.popular .plan-tag {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+.ultra .plan-tag {
+  background: rgba(255,255,255,0.14);
+  color: #93c5fd;
+  border-color: rgba(255,255,255,0.2);
+}
+.price-amt {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.05;
+  margin: 8px 0 4px;
+}
+.price-amt span { font-size: 0.9rem; font-weight: 500; opacity: 0.75; }
+.price-desc { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 16px; min-height: 38px; }
+.price-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
+  flex: 1;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.ultra .price-list { border-top-color: rgba(255,255,255,0.12); }
+.price-list li {
+  padding: 6px 0;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.chk { color: var(--primary); font-weight: 800; }
+.ultra .chk { color: #60a5fa; }
+
+/* CTA Banner */
+.cta-box {
+  background: var(--ink);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 44px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+.cta-box h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 0 0 12px; }
+.cta-box p { max-width: 540px; margin: 0 auto 24px; color: #cbd5e1; }
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 30px 0;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+}
+
+/* ================= AUTH VIEW ================= */
+.auth-wrap {
+  min-height: calc(100vh - 68px);
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+  background: var(--surface);
+}
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 30px 26px;
+  box-shadow: var(--shadow-md);
+}
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--surface);
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+.auth-tab {
+  padding: 8px;
+  border: none;
+  background: transparent;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+.auth-tab.active {
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+.field { margin-bottom: 13px; }
+.field label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: var(--ink);
+}
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: var(--bg);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  margin: 16px 0;
+}
+.divider::before, .divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ================= APP DASHBOARD VIEW ================= */
+.app-wrap {
+  background: var(--surface);
+  min-height: calc(100vh - 68px);
+  padding: 24px 0 64px;
+}
+.app-main { max-width: 820px; margin: 0 auto; padding: 0 18px; }
+.app-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+.plan-badge {
+  background: var(--primary-tint);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.sum-box {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-md);
+}
+.sum-box small { color: #94a3b8; font-weight: 600; font-size: 0.78rem; letter-spacing: 0.04em; }
+.sum-big {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(2.1rem, 5vw, 2.9rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.08;
+  margin: 4px 0 14px;
+}
+.sum-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+@media (max-width: 560px) {
+  .sum-metrics { grid-template-columns: repeat(2, 1fr); }
+}
+.sum-metrics b { display: block; font-size: 1.1rem; margin-top: 2px; color: #f8fafc; }
+
+/* Service Tabs inside Dashboard */
+.service-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 16px;
+}
+.srv-tab {
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  font-weight: 600;
+  font-size: 0.86rem;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.srv-tab.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+.tab-count {
+  background: rgba(15, 23, 42, 0.08);
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+}
+.srv-tab.active .tab-count { background: rgba(255,255,255,0.22); }
+
+/* Cards */
+.sub-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.days-tile {
+  min-width: 66px;
+  height: 66px;
+  border-radius: 12px;
+  background: var(--primary-tint);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+.days-tile b { font-size: 1.45rem; line-height: 1; font-family: 'Plus Jakarta Sans', sans-serif; }
+.days-tile span { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
+.days-tile.warn { background: #fffbeb; border-color: #fde68a; color: var(--amber); }
+.days-tile.urgent { background: #fef2f2; border-color: #fecaca; color: var(--red); }
+
+.sub-info { flex: 1; min-width: 0; }
+.sub-info h3 { margin: 0 0 3px; font-size: 1.04rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sub-meta { font-size: 0.83rem; color: var(--ink-soft); }
+.trial-tag {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  margin-left: 6px;
+}
+.hike-tag {
+  background: #fef2f2;
+  color: var(--red);
+  border: 1px solid #fecaca;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  margin-left: 6px;
+}
+.rem-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-top: 5px;
+  margin-right: 4px;
+}
+.sub-acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+.empty-box {
+  text-align: center;
+  background: #ffffff;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 16px;
+  padding: 36px 20px;
+}
+
+.panel-box {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 18px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+.panel-box h2 { margin: 0 0 12px; font-size: 1.08rem; display: flex; align-items: center; justify-content: space-between; }
+.bar-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 80px;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.bar-track { background: var(--surface); height: 10px; border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+.bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
+
+.blur-lock { filter: blur(4px); pointer-events: none; user-select: none; }
+.lock-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 16px;
+  text-align: center;
+  padding: 16px;
+}
+
+/* Radar Alert Card */
+.radar-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  margin-bottom: 10px;
+}
+.radar-item.info { background: #fffbeb; border-color: #fde68a; }
+
+/* Modals */
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  width: min(94vw, 500px);
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+dialog::backdrop { background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(4px); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+.chip {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--primary); background: var(--primary-tint); color: var(--primary); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.four-col { display: grid; grid-template-columns: 1.2fr 0.9fr 1fr 1.1fr; gap: 8px; }
+@media (max-width: 460px) {
+  .four-col { grid-template-columns: 1fr 1fr; }
+}
+.rem-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 12px 0;
+}
+.rem-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+.rem-opt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rem-opt input { accent-color: var(--primary); }
+
+/* Upgrade Modal Plan Cards */
+.up-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 14px 0;
+}
+@media (max-width: 620px) {
+  .up-grid { grid-template-columns: 1fr; }
+}
+.up-card {
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.up-card.rec {
+  border-color: var(--primary);
+  background: var(--primary-tint);
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--ink);
+  color: #ffffff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  z-index: 100;
+  box-shadow: var(--shadow-lg);
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== TOP NAVIGATION ==================== -->
+<header class="nav">
+  <div class="container nav-inner">
+    <div class="logo" id="nav-logo">
+      <div class="logo-mark">P</div>
+      <span class="brand-font">PayPulse</span>
+    </div>
+
+    <nav class="nav-links" id="nav-links">
+      <a href="#services">3 Core Services</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+
+    <div class="nav-actions" id="nav-guest-actions">
+      <button class="btn btn-install btn-sm" id="btn-install-app" title="Install PayPulse PWA on your home screen">⬇ Install App</button>
+      <button class="btn btn-sm" id="btn-nav-signin">Sign in</button>
+      <button class="btn btn-primary btn-sm" id="btn-nav-signup">Start free</button>
+    </div>
+
+    <div class="nav-actions" id="nav-user-actions" hidden>
+      <button class="btn btn-install btn-sm" id="btn-install-app-user" title="Install PayPulse PWA">⬇ Install App</button>
+      <button class="btn btn-sm" id="btn-to-home">Home</button>
+      <button class="btn btn-dark btn-sm" id="btn-logout">Log out</button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== 1. LANDING PAGE VIEW ==================== -->
+<div id="view-landing">
+  <section class="hero">
+    <div class="container">
+      <div class="pill-badge"><span class="pill-dot"></span> Renewals · Warranty Receipt Vault · Price-Hike Radar</div>
+      <h1>One command center to stop <span class="highlight-text">wasting money</span> on bills & warranties.</h1>
+      <p>Track recurring renewals with custom schedules, store bills & product warranties before they expire, and catch silent subscription price hikes automatically.</p>
+
+      <div class="hero-cta">
+        <button class="btn btn-primary btn-lg" id="btn-hero-signup">Sign up for free →</button>
+        <button class="btn btn-lg" id="btn-hero-demo">Explore live demo</button>
+        <button class="btn btn-install btn-lg" id="btn-hero-install">⬇ Install App (PWA)</button>
+      </div>
+      <div class="hero-note">Start free forever · Cloud synced · Installable directly to your mobile home screen</div>
+    </div>
+  </section>
+
+  <!-- 3 Impossible-to-Ignore Services -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head">
+        <h2>Three financial shields in one app</h2>
+        <p>Built to save you real money every single month across subscriptions, appliances, and recurring bills.</p>
+      </div>
+      <div class="grid-3">
+        <div class="feat-card">
+          <div class="feat-icon">📅</div>
+          <h3>1. Precision Renewal & Trial Scheduler</h3>
+          <p>Set custom cycle names, exact Month, Day, Year, and Time alerts via Email & In-App notifications—plus 24h Free-Trial Kill-Switches.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🧾</div>
+          <h3>2. Bill & Warranty Receipt Vault</h3>
+          <p>Save purchase receipts and warranty expiry dates for phones, laptops, ACs, and insurance so you never lose a ₹15,000 repair claim.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">📡</div>
+          <h3>3. Price-Hike & Duplicate Radar</h3>
+          <p>Automatically detects when a plan increases its price or when you pay for overlapping services (like two music or cloud apps).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section" id="how" style="background:var(--surface)">
+    <div class="container">
+      <div class="section-head">
+        <h2>How PayPulse protects your wallet</h2>
+        <p>Set up in 30 seconds without ever sharing bank passwords.</p>
+      </div>
+      <div class="grid-3">
+        <div class="feat-card">
+          <div class="feat-icon">1</div>
+          <h3>Log renewals & warranties</h3>
+          <p>Pick one-tap presets or custom named schedules, attach bill receipts, and set your preferred Email or In-App alert time.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">2</div>
+          <h3>Radar scans for leaks</h3>
+          <p>PayPulse analyzes category overlaps and price jumps across your active subscriptions and alerts you to savings.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">3</div>
+          <h3>Install on your home screen</h3>
+          <p>Tap <strong>Install App</strong> anytime to add PayPulse directly to your Android or iPhone home screen with offline access.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Column Pricing Section (Free + 3 Paid Tiers) -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <h2>Simple, transparent plans for everyone</h2>
+        <p>Start free with 3 renewals, or unlock the full Warranty Vault, Price-Hike Radar, and Email automation.</p>
+      </div>
+
+      <div class="pricing-grid-4">
+        <!-- Tier 0: Free -->
+        <div class="price-card">
+          <span class="plan-tag">Free Forever</span>
+          <h3 style="margin:0;font-size:1.3rem">Starter</h3>
+          <div class="price-amt">₹0 <span>/ mo</span></div>
+          <p class="price-desc">For trying PayPulse with your top 3 essentials.</p>
+          <ul class="price-list">
+            <li><span class="chk">✓</span> Up to <strong>3</strong> active renewals</li>
+            <li><span class="chk">✓</span> Custom cycle names & exact date/time</li>
+            <li><span class="chk">✓</span> In-App reminders only</li>
+            <li><span class="chk">✓</span> INR (₹) & USD ($) toggle</li>
+          </ul>
+          <button class="btn btn-full" data-choose-plan="free">Start free</button>
+        </div>
+
+        <!-- Tier 1: Plus -->
+        <div class="price-card">
+          <span class="plan-tag">Essential</span>
+          <h3 style="margin:0;font-size:1.3rem">Plus</h3>
+          <div class="price-amt">₹49 <span>/ mo</span></div>
+          <p class="price-desc">For individuals managing daily recharges & bills.</p>
+          <ul class="price-list">
+            <li><span class="chk">✓</span> Up to <strong>15</strong> active renewals</li>
+            <li><span class="chk">✓</span> <strong>Email + In-App</strong> scheduled alerts</li>
+            <li><span class="chk">✓</span> Store up to <strong>5</strong> warranty receipts</li>
+            <li><span class="chk">✓</span> Monthly spend summary</li>
+          </ul>
+          <button class="btn btn-full" data-choose-plan="plus">Choose Plus</button>
+        </div>
+
+        <!-- Tier 2: Pro (Most Popular) -->
+        <div class="price-card popular">
+          <span class="plan-tag">Most Popular</span>
+          <h3 style="margin:0;font-size:1.3rem">Pro</h3>
+          <div class="price-amt">₹129 <span>/ mo</span></div>
+          <p class="price-desc">Complete protection against trial traps & price hikes.</p>
+          <ul class="price-list">
+            <li><span class="chk">✓</span> <strong>Unlimited</strong> renewals & EMIs</li>
+            <li><span class="chk">✓</span> <strong>24h Free-Trial Kill-Switch</strong> alerts</li>
+            <li><span class="chk">✓</span> <strong>Unlimited</strong> Warranty & Receipt Vault</li>
+            <li><span class="chk">✓</span> <strong>Price-Hike & Duplicate Radar</strong></li>
+            <li><span class="chk">✓</span> Full category spend analytics</li>
+          </ul>
+          <button class="btn btn-primary btn-full" data-choose-plan="pro">Get Pro →</button>
+        </div>
+
+        <!-- Tier 3: Ultra Family -->
+        <div class="price-card ultra">
+          <span class="plan-tag">Household & Max</span>
+          <h3 style="margin:0;font-size:1.3rem">Ultra Family</h3>
+          <div class="price-amt">₹249 <span>/ mo</span></div>
+          <p class="price-desc">Shared bills, family recharges & appliance vault.</p>
+          <ul class="price-list">
+            <li><span class="chk">✓</span> Everything in <strong>Pro</strong></li>
+            <li><span class="chk">✓</span> Up to <strong>5 family members</strong></li>
+            <li><span class="chk">✓</span> Multi-stage alerts (7d, 3d, 24h)</li>
+            <li><span class="chk">✓</span> 1-click CSV financial export</li>
+          </ul>
+          <button class="btn btn-primary btn-full" data-choose-plan="ultra">Choose Ultra</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="section" style="padding-top:10px">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Stop paying for forgotten trials and expired warranties</h2>
+        <p>Create your free cloud-synced PayPulse workspace in seconds.</p>
+        <button class="btn btn-primary btn-lg" id="btn-bottom-signup">Create free account →</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <strong>PayPulse</strong> · Smart Renewal Scheduler, Warranty Receipt Vault & Price-Hike Radar
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== 2. SIGN IN / SIGN UP VIEW ==================== -->
+<div id="view-auth" class="auth-wrap" hidden>
+  <div class="auth-card">
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" id="tab-signup">Sign up</button>
+      <button type="button" class="auth-tab" id="tab-signin">Sign in</button>
+    </div>
+
+    <h2 id="auth-title" style="margin:0 0 6px;font-size:1.5rem">Create your free account</h2>
+    <p id="auth-sub" style="margin:0 0 20px;font-size:0.9rem;color:var(--ink-soft)">Sync renewals, receipts & alerts across all your devices.</p>
+
+    <form id="auth-form">
+      <div class="field" id="name-field">
+        <label for="a-name">Full name</label>
+        <input class="input" id="a-name" type="text" placeholder="e.g. Aman">
+      </div>
+      <div class="field">
+        <label for="a-email">Email address</label>
+        <input class="input" id="a-email" type="email" required placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label for="a-pass">Password</label>
+        <input class="input" id="a-pass" type="password" required minlength="6" placeholder="Minimum 6 characters">
+      </div>
+      <p id="auth-err" style="color:var(--red);font-size:0.84rem;margin:6px 0 12px;font-weight:600"></p>
+      <button type="submit" class="btn btn-primary btn-full" id="auth-submit">Sign up for free →</button>
+    </form>
+
+    <div class="divider">or</div>
+    <button type="button" class="btn btn-full" id="btn-instant-demo">Explore Live Demo Workspace</button>
+  </div>
+</div>
+
+<!-- ==================== 3. SAAS DASHBOARD VIEW ==================== -->
+<div id="view-app" class="app-wrap" hidden>
+  <div class="app-main">
+    <div class="app-top">
+      <div class="user-chip">
+        <span id="user-greeting">Hi, User</span>
+        <span class="plan-badge" id="plan-badge" title="Click to manage or upgrade plan">STARTER · 0/3</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-install btn-sm" id="btn-dash-install">⬇ Install App</button>
+        <button class="btn btn-sm" id="btn-currency">₹ → $</button>
+        <button class="btn btn-sm" id="btn-alerts">App Alerts</button>
+        <button class="btn btn-sm" id="btn-open-upgrade">Upgrade</button>
+        <button class="btn btn-primary btn-sm" id="btn-add-primary">+ Add renewal</button>
+      </div>
+    </div>
+
+    <section class="sum-box" aria-live="polite">
+      <small>ESTIMATED MONTHLY RECURRING SPEND</small>
+      <div class="sum-big" id="stat-mo">₹0</div>
+      <div class="sum-metrics">
+        <div><small>Yearly total</small><b id="stat-yr">₹0</b></div>
+        <div><small>Active renewals</small><b id="stat-cnt">0</b></div>
+        <div><small>Protected warranties</small><b id="stat-war">0</b></div>
+        <div><small>Radar savings</small><b id="stat-sav">₹0/yr</b></div>
+      </div>
+    </section>
+
+    <!-- 3 Services Navigation Tabs -->
+    <div class="service-tabs">
+      <button type="button" class="srv-tab active" data-srv="renewals">📅 Renewals & Trials <span class="tab-count" id="cnt-tab-ren">0</span></button>
+      <button type="button" class="srv-tab" data-srv="vault">🧾 Warranty & Receipt Vault <span class="tab-count" id="cnt-tab-val">0</span></button>
+      <button type="button" class="srv-tab" data-srv="radar">📡 Price-Hike & Overlap Radar <span class="tab-count" id="cnt-tab-rad">0</span></button>
+    </div>
+
+    <!-- Tab 1: Renewals -->
+    <div id="pane-renewals">
+      <div id="sub-list"></div>
+      <section class="panel-box" id="analytics-sec"></section>
+    </div>
+
+    <!-- Tab 2: Warranty & Receipt Vault -->
+    <div id="pane-vault" hidden>
+      <div id="vault-list"></div>
+    </div>
+
+    <!-- Tab 3: Price-Hike & Overlap Radar -->
+    <div id="pane-radar" hidden>
+      <div id="radar-sec"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ADD RENEWAL MODAL ==================== -->
+<dialog id="dlg-add">
+  <h2 style="margin:0 0 4px">Add renewal & reminder</h2>
+  <p style="margin:0 0 10px;font-size:0.84rem;color:var(--ink-soft)">Pick a preset or configure a custom named billing schedule.</p>
+  <div class="chips" id="preset-chips"></div>
+
+  <div class="field">
+    <label for="f-name">Service / Bill Name</label>
+    <input class="input" id="f-name" maxlength="40" placeholder="e.g. Netflix, Jio Recharge, Home EMI">
+  </div>
+
+  <div class="two-col">
+    <div class="field">
+      <label for="f-amt">Current Amount</label>
+      <input class="input" id="f-amt" type="number" min="0" step="any" inputmode="decimal" placeholder="299">
+    </div>
+    <div class="field">
+      <label for="f-prev-amt">Previous Amount (optional)</label>
+      <input class="input" id="f-prev-amt" type="number" min="0" step="any" inputmode="decimal" placeholder="For price-hike check">
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="f-cyc">Billing Cycle</label>
+    <select class="input" id="f-cyc">
+      <option value="m">Monthly</option>
+      <option value="q">Quarterly</option>
+      <option value="y">Yearly</option>
+      <option value="c">Custom cycle (name & days)</option>
+    </select>
+  </div>
+
+  <!-- Custom Cycle Name + Repeat Days -->
+  <div class="two-col" id="custom-days-wrap" hidden>
+    <div class="field">
+      <label for="f-cyc-name">Custom Cycle Name</label>
+      <input class="input" id="f-cyc-name" maxlength="30" placeholder="e.g. 84-Day Pack, Bi-Weekly">
+    </div>
+    <div class="field">
+      <label for="f-days">Repeat every (days)</label>
+      <input class="input" id="f-days" type="number" min="1" value="28">
+    </div>
+  </div>
+
+  <!-- Explicit Month, Day, Year, and Time selectors -->
+  <div class="field">
+    <label>Next Renewal Date & Reminder Time</label>
+    <div class="four-col">
+      <div><select class="input" id="f-month" aria-label="Month"></select></div>
+      <div><select class="input" id="f-day" aria-label="Day"></select></div>
+      <div><select class="input" id="f-year" aria-label="Year"></select></div>
+      <div><input class="input" id="f-time" type="time" value="09:00" aria-label="Reminder time"></div>
+    </div>
+  </div>
+
+  <!-- Reminder Channel Options (Email & In-App) -->
+  <div class="rem-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:0.82rem;font-weight:700">Reminder Delivery</span>
+      <select class="input" id="f-lead" style="width:auto;padding:4px 8px;font-size:0.8rem">
+        <option value="0">On due date & time</option>
+        <option value="1" selected>1 day before</option>
+        <option value="2">2 days before</option>
+        <option value="7">7 days before</option>
+      </select>
+    </div>
+    <div class="rem-options">
+      <label class="rem-opt"><input type="radio" name="rem-channel" value="both" checked> Email & App</label>
+      <label class="rem-opt"><input type="radio" name="rem-channel" value="email"> Email only</label>
+      <label class="rem-opt"><input type="radio" name="rem-channel" value="app"> In-App only</label>
+    </div>
+  </div>
+
+  <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:600;margin:10px 0;cursor:pointer">
+    <input id="f-trial" type="checkbox" style="width:16px;height:16px;accent-color:var(--primary)">
+    Free Trial — activate 24h kill-switch alert
+  </label>
+
+  <p id="form-err" style="color:var(--red);font-size:0.84rem;font-weight:600;margin:6px 0"></p>
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
+    <button type="button" class="btn btn-sm" id="btn-cancel-add">Cancel</button>
+    <button type="button" class="btn btn-primary btn-sm" id="btn-save-sub">Save renewal</button>
+  </div>
+</dialog>
+
+<!-- ==================== ADD WARRANTY / RECEIPT MODAL ==================== -->
+<dialog id="dlg-vault">
+  <h2 style="margin:0 0 4px">Add Bill & Warranty to Vault</h2>
+  <p style="margin:0 0 12px;font-size:0.84rem;color:var(--ink-soft)">Save product warranty expiry dates and invoice notes so you never lose a claim.</p>
+
+  <div class="field">
+    <label for="v-item">Product / Appliance Name</label>
+    <input class="input" id="v-item" maxlength="50" placeholder="e.g. iPhone 15, LG Washing Machine, Laptop">
+  </div>
+
+  <div class="two-col">
+    <div class="field">
+      <label for="v-price">Purchase Price</label>
+      <input class="input" id="v-price" type="number" min="0" step="any" placeholder="45000">
+    </div>
+    <div class="field">
+      <label for="v-store">Store / Invoice ID</label>
+      <input class="input" id="v-store" maxlength="40" placeholder="e.g. Amazon #402-991">
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="v-expiry">Warranty Expiry Date</label>
+    <input class="input" id="v-expiry" type="date">
+  </div>
+
+  <div class="field">
+    <label for="v-receipt">Attach Receipt Image (optional, auto-compressed)</label>
+    <input class="input" id="v-receipt" type="file" accept="image/*">
+  </div>
+
+  <p id="v-err" style="color:var(--red);font-size:0.84rem;font-weight:600;margin:6px 0"></p>
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
+    <button type="button" class="btn btn-sm" id="btn-cancel-vault">Cancel</button>
+    <button type="button" class="btn btn-primary btn-sm" id="btn-save-vault">Save to Vault</button>
+  </div>
+</dialog>
+
+<!-- ==================== UPGRADE PLAN MODAL ==================== -->
+<dialog id="dlg-upgrade" style="width:min(95vw, 680px)">
+  <h2 style="margin:0 0 4px">Upgrade your PayPulse Plan</h2>
+  <p style="margin:0 0 10px;font-size:0.86rem;color:var(--ink-soft)">Unlock unlimited renewals, automated Email alerts, Warranty Receipt Vault, and Price-Hike Radar.</p>
+
+  <div class="up-grid">
+    <div class="up-card">
+      <div>
+        <span class="plan-tag">Plus</span>
+        <div class="price-amt" style="font-size:1.75rem">₹49 <span>/ mo</span></div>
+        <p style="font-size:0.8rem;color:var(--ink-soft)">15 renewals, Email + App alerts, 5 warranty receipts.</p>
+      </div>
+      <button type="button" class="btn btn-sm btn-full" data-activate-plan="plus">Select Plus</button>
+    </div>
+
+    <div class="up-card rec">
+      <div>
+        <span class="plan-tag">Pro · Most Popular</span>
+        <div class="price-amt" style="font-size:1.75rem">₹129 <span>/ mo</span></div>
+        <p style="font-size:0.8rem;color:var(--ink-soft)">Unlimited renewals, Trial Kill-Switch, Unlimited Vault & Price-Hike Radar.</p>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm btn-full" data-activate-plan="pro">Select Pro</button>
+    </div>
+
+    <div class="up-card">
+      <div>
+        <span class="plan-tag">Ultra Family</span>
+        <div class="price-amt" style="font-size:1.75rem">₹249 <span>/ mo</span></div>
+        <p style="font-size:0.8rem;color:var(--ink-soft)">Everything in Pro + 5 family members & CSV financial export.</p>
+      </div>
+      <button type="button" class="btn btn-dark btn-sm btn-full" data-activate-plan="ultra">Select Ultra</button>
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+    <span style="font-size:0.78rem;color:var(--ink-soft)">Plan syncs directly to your Supabase profile.</span>
+    <button type="button" class="btn btn-sm" id="btn-close-upgrade">Close</button>
+  </div>
+</dialog>
+
+<!-- ==================== PWA MANUAL INSTALL INSTRUCTIONS MODAL ==================== -->
+<dialog id="dlg-install">
+  <h2 style="margin:0 0 6px">Install PayPulse on Your Home Screen</h2>
+  <p style="margin:0 0 14px;font-size:0.88rem;color:var(--ink-soft)">Install PayPulse directly as a standalone app—no Play Store or App Store download needed:</p>
+  <div class="rem-panel" style="font-size:0.86rem">
+    <p style="margin:0 0 8px"><strong>Android (Chrome / Edge / Brave):</strong><br>Tap the <strong>⋮ (three dots)</strong> menu in the top-right corner and select <strong>"Add to Home screen"</strong> or <strong>"Install app"</strong>.</p>
+    <p style="margin:0"><strong>iPhone / iPad (Safari):</strong><br>Tap the <strong>Share (□↑)</strong> button at the bottom of Safari, scroll down, and tap <strong>"Add to Home Screen"</strong>.</p>
+  </div>
+  <div style="display:flex;justify-content:flex-end;margin-top:14px">
+    <button type="button" class="btn btn-primary btn-sm" id="btn-close-install">Got it</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>
